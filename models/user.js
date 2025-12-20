@@ -3,7 +3,7 @@ import db from "../config/database.js";
 import bcrypt from "bcryptjs";
 
 const User = db.define("User", {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+    id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
   avatar: { type: DataTypes.STRING },
   name: { type: DataTypes.STRING, allowNull: false },
   email: { type: DataTypes.STRING, unique: true, allowNull: false },

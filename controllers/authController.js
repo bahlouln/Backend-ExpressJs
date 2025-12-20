@@ -7,8 +7,8 @@ dotenv.config();
 
 export const register = async (req, res) => {
   try {
-    const { name, email, password, avatar } = req.body;
-    const user = await User.create({ name, email, password, avatar });
+    const { id,name, email, password, avatar } = req.body;
+    const user = await User.create({ id,name, email, password, avatar });
     res.json({ message: "✅ User registered", user });
   } catch (err) {
     res.status(400).json({ error: err.message });

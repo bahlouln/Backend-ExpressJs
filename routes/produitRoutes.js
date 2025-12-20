@@ -5,8 +5,7 @@ import { protect } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 router.get("/",protect, getProduits);
-router.post("/",protect, createProduit);
-// 🔹 Nouvelle route
+router.post("/", createProduit);
 router.get("/categorie/:categorieId", getProduitsByCategorie);
 
 export default router;
